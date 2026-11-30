@@ -1,4 +1,4 @@
-# MAPICommander 0.9.1 Beta
+# MAPICommander 0.9.2 Beta
 
 > 🍺 **Offer me a beer** — If MAPICommander saves you time, you can support the project with a small donation.
 >
@@ -19,9 +19,9 @@ Download the self-contained Windows executable from [GitHub Releases](https://gi
 
 ## Desktop interface
 
-![MAPICommander desktop interface showing a selected folder and message preview](screenshot.png)
+![MAPICommander 0.9.1 Beta showing the online mode checkbox and help icon, a selected folder, and message preview](screenshot.png)
 
-*Example screenshot with sample messages and the Italian interface.*
+*Version 0.9.1 Beta in Italian, with a fictional shared mailbox and sample messages.*
 
 Open the executable without arguments (or pass `--gui`). Select a profile from the **Outlook profile** drop-down and click **Log on**. The list contains the classic Outlook profiles available to the current Windows user. If it is empty, open classic Outlook under the same Windows user and configure a profile, then click **Refresh profiles**.
 

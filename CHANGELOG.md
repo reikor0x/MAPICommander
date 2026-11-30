@@ -6,6 +6,12 @@ This history was reconstructed from the repository's release tags and commits. C
 
 No unreleased changes yet.
 
+## [0.9.2 Beta](https://github.com/reikor0x/MAPICommander/releases/tag/v0.9.2-beta)
+
+- Updated the README screenshot to show the online mode checkbox, its information icon, and a message preview with sample data.
+- Restored the PayPal donation badge at the top of the README.
+- No changes to application behavior.
+
 ## [0.9.1 Beta](https://github.com/reikor0x/MAPICommander/releases/tag/v0.9.1-beta)
 
 - Enabled **Online mode no cache** by default in the GUI and added a compact information icon beside it explaining live Exchange access and Outlook's local cache.
