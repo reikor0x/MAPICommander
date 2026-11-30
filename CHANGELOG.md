@@ -6,6 +6,11 @@ This history was reconstructed from the repository's release tags and commits. C
 
 No unreleased changes yet.
 
+## [0.9.1 Beta](https://github.com/reikor0x/MAPICommander/releases/tag/v0.9.1-beta)
+
+- Enabled **Online mode no cache** by default in the GUI and added a compact information icon beside it explaining live Exchange access and Outlook's local cache.
+- Added a desktop screenshot to the README.
+
 ## [0.9.0 Beta](https://github.com/reikor0x/MAPICommander/releases/tag/v0.9.0-beta)
 
 - Added experimental export of previewed messages to a new Unicode PST. Full content (bodies, recipients, and attachments) is fetched only on export, not during preview or removal.

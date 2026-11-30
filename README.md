@@ -1,6 +1,4 @@
-# MAPICommander 0.9 Beta
-
-[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?logo=paypal&style=for-the-badge)](https://www.paypal.com/donate/?business=KWBLR2XJML5KY&no_recurring=0&currency_code=EUR)
+# MAPICommander 0.9.1 Beta
 
 MAPICommander is a Windows tool for counting, listing, and removing email from Exchange. The desktop interface can search one folder, a folder and its subfolders, or an entire mailbox. The CLI works on one folder at a time. Both use the existing classic Outlook profile through Extended MAPI, not EWS, and do not require an Entra app registration.
 
@@ -21,7 +19,9 @@ Download the self-contained Windows executable from [GitHub Releases](https://gi
 
 *Example screenshot with sample messages and the Italian interface.*
 
-Open the executable without arguments (or pass `--gui`). Select a profile from the **Outlook profile** drop-down and click **Log on**. The list contains the classic Outlook profiles available to the current Windows user. If it is empty, open classic Outlook under the same Windows user and configure a profile, then click **Refresh profiles**. Check **Online mode no cache** before logging on if you want to request server access rather than use the Outlook cache.
+Open the executable without arguments (or pass `--gui`). Select a profile from the **Outlook profile** drop-down and click **Log on**. The list contains the classic Outlook profiles available to the current Windows user. If it is empty, open classic Outlook under the same Windows user and configure a profile, then click **Refresh profiles**.
+
+**Online mode no cache** is checked by default in the GUI. Select the small **ⓘ** icon beside the checkbox for an explanation. Online mode reads the live Exchange mailbox directly, so retrieving data from the server may take longer. Uncheck it before logging on to use the profile's normal connection mode. If Cached Exchange Mode is enabled, this uses the local Outlook cache, which is usually faster but may contain only part of the mailbox, depending on Outlook's sync settings. The command-line `--online` option is unchanged.
 
 The current version is displayed at the top right. Under **Options → Language**, choose English (the default), Italian, French, German, or Spanish. The interface updates immediately and remembers your choice for your Windows user. The command line and MAPI diagnostic identifiers remain in English; Windows and Outlook may use their own language in system dialogs.
 

@@ -19,7 +19,13 @@ internal sealed class MailboxForm : Form
     private (string Text, object?[] Values) _statusMessage;
     private readonly ComboBox _profile = new() { Width = 225, DropDownStyle = ComboBoxStyle.DropDownList, DisplayMember = nameof(Mapi.Profile.Name) };
     private readonly Button _reloadProfiles = new() { Text = "Refresh profiles", AutoSize = true };
-    private readonly CheckBox _online = new() { AutoSize = true };
+    private readonly CheckBox _online = new() { AutoSize = true, Checked = true, Margin = new Padding(3, 5, 0, 3) };
+    private readonly Button _onlineInfo = new()
+    {
+        Text = "\u24D8", Size = new Size(22, 22), Margin = new Padding(0, 3, 6, 3),
+        FlatStyle = FlatStyle.Flat, ForeColor = SystemColors.HotTrack, FlatAppearance = { BorderSize = 0 }
+    };
+    private readonly ToolTip _onlineInfoTip = new();
     private readonly Button _connect = new() { Text = "Log on", AutoSize = true };
     private readonly TreeView _folders = new()
     {
@@ -96,6 +102,7 @@ internal sealed class MailboxForm : Form
         foreach (var width in new[] { 280, 155, 0, 205, 500 }) _rows.Columns.Add("", width);
 
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 9, Padding = new Padding(12, 6, 12, 8) };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -106,7 +113,7 @@ internal sealed class MailboxForm : Form
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.Controls.Add(menu, 0, 0);
-        layout.Controls.Add(Bar(_profileLabel, _profile, _reloadProfiles, _online, _connect), 0, 1);
+        layout.Controls.Add(Bar(_profileLabel, _profile, _reloadProfiles, _online, _onlineInfo, _connect), 0, 1);
         layout.Controls.Add(Bar(_limitDates, _fromLabel, _from, _toLabel, _to), 0, 2);
         layout.Controls.Add(Bar(_wholeMailbox, _includeSubfolders, _largest, _preview), 0, 3);
         layout.Controls.Add(_scopeBanner, 0, 4);
@@ -132,6 +139,8 @@ internal sealed class MailboxForm : Form
             SetStatus("Click Log on to browse the selected Outlook profile.");
         };
         _connect.Click += async (_, _) => await ConnectAsync();
+        _onlineInfo.Click += (_, _) => MessageBox.Show(this, _online.AccessibleDescription, _onlineInfo.AccessibleName,
+            MessageBoxButtons.OK, MessageBoxIcon.Information);
         _folders.DrawNode += DrawFolder;
         _folders.BeforeSelect += (_, e) => e.Cancel = _operation is not null || _closing;
         _folders.BeforeCollapse += (_, e) => e.Cancel = _operation is not null || _closing;
@@ -225,6 +234,10 @@ internal sealed class MailboxForm : Form
         _toLabel.Text = T("Through (inclusive):");
         _reloadProfiles.Text = T("Refresh profiles");
         _online.Text = T("Online mode no cache");
+        _onlineInfo.AccessibleName = T("About online and cached access");
+        _onlineInfoTip.SetToolTip(_onlineInfo, _onlineInfo.AccessibleName);
+        _online.AccessibleDescription = T("Online (default): reads the live Exchange mailbox. Retrieving data from the server may take longer.") + "\n\n"
+            + T("Unchecked: uses the local Outlook cache in Cached Exchange Mode. It is usually faster but may contain only part of the mailbox, depending on Outlook settings.");
         _connect.Text = T("Log on");
         _limitDates.Text = T("Filter by date");
         _wholeMailbox.Text = T("Entire mailbox");
@@ -598,6 +611,7 @@ internal sealed class MailboxForm : Form
         if (disposing)
         {
             _refresh.Dispose();
+            _onlineInfoTip.Dispose();
             _headingFont.Dispose();
             _versionIcon.Dispose();
             _appIcon.Dispose();
